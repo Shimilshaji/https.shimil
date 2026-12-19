@@ -163,6 +163,11 @@ footer{padding:0 0 50px;text-align:center;color:var(--muted);font-size:13px}
 .chatreq input,.chatreq select,.chatreq textarea{display:block;width:100%;margin-top:4px;font:inherit;font-size:14.5px;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:9px 11px;background:var(--bg)}
 .chatreq textarea{resize:vertical}
 .chatreq .btn{width:100%;margin-top:14px;font-size:15px;padding:12px}
+.askq{margin-top:22px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px}
+.askq h3{font-size:19px}.askq>p{color:var(--muted);font-size:14.5px;margin-top:2px}
+.askq textarea,.askq input{display:block;width:100%;font:inherit;font-size:15px;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:11px 13px;background:var(--bg);margin-top:12px;resize:vertical}
+.aqrow{display:flex;gap:10px;align-items:stretch}.aqrow input{flex:1;margin-top:10px}.aqrow .btn{margin-top:10px;padding:11px 26px;font-size:15px;width:auto}
+@media(max-width:600px){.aqrow{flex-direction:column;gap:0}.aqrow .btn{width:100%}}
 .crok{margin-top:12px;background:#E7F8EE;color:#127a3c;border-radius:10px;padding:10px;font-size:14px;font-weight:700;text-align:center}
 .crn{font-size:11.5px;color:#9aa1ad;margin-top:8px;text-align:center}
 @media(max-width:600px){.chatreq{right:14px;bottom:146px}}
@@ -382,6 +387,13 @@ footer{padding:0 0 50px;text-align:center;color:var(--muted);font-size:13px}
 <details><summary>Which plan should I choose?</summary><p id="faqPlans">Starter ₹59 to try, Pro ₹159 for the full course, Complete ₹299 (launch offer) for the full course plus faceless reels and support.</p></details>
 <details><summary>Is there a refund?</summary><p>No. It's a digital product with instant access.</p></details>
 </div>
+<form class="askq" id="askForm">
+<h3>Have another question?</h3>
+<p>Type it here and send. We'll reply to you.</p>
+<textarea id="aqText" required maxlength="500" rows="3" placeholder="Type your question…"></textarea>
+<div class="aqrow"><input id="aqContact" required maxlength="60" placeholder="Your WhatsApp number or email"><button class="btn main" type="submit" id="aqSend">Send</button></div>
+<p class="crok" id="aqOk" hidden>✅ Question sent! We'll reply soon.</p>
+</form>
 </div></section>
 
 <section class="block"><div class="wrap">
@@ -556,5 +568,15 @@ f.onsubmit=async e=>{e.preventDefault();
 function loadSheetReviews(){if(!SHEET_URL)return;
  fetch(SHEET_URL+'?t='+Date.now()).then(r=>r.json()).then(list=>{if(Array.isArray(list))renderReviews(REVIEWS.concat(list));}).catch(()=>{});}
 loadSheetReviews();
+
+/* FAQ "Have another question?" -> Google Sheet (Chat requests tab) */
+(function(){const f=document.getElementById('askForm');if(!f)return;
+f.addEventListener('submit',async e=>{e.preventDefault();const send=document.getElementById('aqSend'),ok=document.getElementById('aqOk');
+ if(!SHEET_URL){alert('Form not connected yet.');return;}
+ send.disabled=true;send.textContent='Sending…';
+ const d=new URLSearchParams({type:'chat',name:'(FAQ question)',phone:document.getElementById('aqContact').value.trim(),topic:'FAQ question',question:document.getElementById('aqText').value.trim()});
+ try{await fetch(SHEET_URL,{method:'POST',mode:'no-cors',body:d});ok.hidden=false;f.reset();send.textContent='Sent';setTimeout(()=>{ok.hidden=true;send.disabled=false;send.textContent='Send';},4000);}
+ catch(err){send.disabled=false;send.textContent='Send';alert('Could not send. Please try again.');}
+});})();
 </script>
 </body></html>
