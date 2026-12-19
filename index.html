@@ -30,12 +30,21 @@ h1{font-size:clamp(38px,5.6vw,64px);line-height:1.02;letter-spacing:-1.5px;margi
 .trust span:before{content:"✓ ";color:var(--accent)}
 /* phone mockups */
 .phones{position:relative;height:440px}
-.stagebg{position:absolute;inset:-18px -24px;border-radius:30px;overflow:hidden;background:#0d0d10 url(images/hero-bg.jpg) center/cover;box-shadow:0 30px 60px rgba(22,32,58,.22);z-index:0}
-.stagebg video{width:100%;height:100%;object-fit:cover;display:block}
-.stagebg:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(0,0,0,0) 30%,rgba(0,0,0,.45) 100%)}
 .phones>.phone{z-index:1}
+/* full-width video background for the first section */
+.herobg{position:relative;overflow:hidden;background:#0d0d10 url(images/hero-bg.jpg) center/cover}
+.herobg>.bgv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;pointer-events:none}
+.herobg:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(10,10,14,.86) 0%,rgba(10,10,14,.6) 55%,rgba(10,10,14,.35) 100%)}
+.herobg>.wrap{position:relative;z-index:2}
+.herobg .logo,.herobg h1{color:#fff}
+.herobg .logo small{color:rgba(255,255,255,.7)!important}
+.herobg .navbtn{background:#fff;color:var(--ink)}
+.herobg .pill{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.22);color:rgba(255,255,255,.88)}
+.herobg .lead,.herobg .trust{color:rgba(255,255,255,.8)}
+.herobg .btn.soft{background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.35)}
+@media(max-width:900px){.herobg:before{background:rgba(10,10,14,.72)}}
+
 .phones .phone{box-shadow:0 0 0 1.5px rgba(255,255,255,.22),0 24px 50px rgba(0,0,0,.45)}
-@media(max-width:600px){.stagebg{inset:-12px -10px}}
 .phone{position:absolute;width:200px;height:400px;border-radius:34px;background:var(--ink);padding:10px;box-shadow:0 24px 50px rgba(22,32,58,.25)}
 .phone .scr{width:100%;height:100%;border-radius:26px;overflow:hidden;position:relative;display:flex;flex-direction:column;justify-content:flex-end;padding:16px}
 .p1{left:0;top:40px;transform:rotate(-6deg)}
@@ -244,6 +253,8 @@ footer{padding:0 0 50px;text-align:center;color:var(--muted);font-size:13px}
 @media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.hero>div:first-child>*,.phones,.reveal{opacity:1!important;transform:none}}
 </style></head><body>
 
+<div class="herobg">
+<video class="bgv" src="videos/hero-bg.mp4" poster="images/hero-bg.jpg" autoplay muted loop playsinline preload="auto" disablepictureinpicture aria-hidden="true"></video>
 <div class="wrap">
 <nav><div class="logo">Claude AI <span>Mastery</span> <small style="font-weight:600;color:var(--muted);font-size:13px">by Shimil Shaji</small></div><a class="navbtn fromp" href="#plans">Join from ₹59</a></nav>
 
@@ -256,13 +267,13 @@ footer{padding:0 0 50px;text-align:center;color:var(--muted);font-size:13px}
 <div class="trust"><span>No CapCut, Premiere Pro or After Effects</span><span>No video editing skills</span><span>Malayalam captions</span><span>Ready skill file</span></div>
 </div>
 <div class="phones" aria-label="Before and after: plain AI edit vs. course method">
-<div class="stagebg" aria-hidden="true"><video src="videos/hero-bg.mp4" poster="images/hero-bg.jpg" autoplay muted loop playsinline preload="auto" disablepictureinpicture></video></div>
 <div class="notif" id="notif" role="status"><span class="nav">SS</span><div><b>Shimil Shaji</b> <span class="now">· now</span><p>🎬 These are my own videos — real before/after outputs I edited with Claude AI.</p></div><button class="nx" aria-label="Close">×</button></div>
 <div class="phone p1"><div class="scr"><video class="crop" id="beforeVid" src="videos/before.mp4" data-crop="0.643,0.941,0.12,0.938" autoplay muted loop playsinline preload="auto"></video><span class="lbl" id="beforeLbl">BEFORE</span><div class="scriptcard" id="scriptCard"><div class="sc-ic">📝</div><b>Just a script</b><p id="scriptText"></p><div class="sc-voice">🎙️ AI voice · ElevenLabs</div><div class="sc-wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div></div>
 <div class="arrowtag"><span class="clogo"><img src="images/claude-star.png" alt=""></span>Claude AI</div>
 <div class="phone p2"><div class="scr"><video class="full" id="afterVid" src="videos/after.mp4" autoplay muted playsinline preload="auto"></video><button class="sound" type="button">🔇 Tap for sound</button><span class="lbl" id="afterLbl">AFTER</span></div></div>
 </div>
 </header>
+</div>
 </div>
 
 <section class="block" id="how"><div class="wrap">
