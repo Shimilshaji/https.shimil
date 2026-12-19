@@ -479,33 +479,6 @@ setTimeout(()=>n.classList.add('show'),1600);
 const hide=()=>n.classList.remove('show');
 n.querySelector('.nx').onclick=hide; setTimeout(hide,11000);})();
 
-/* ==== LAUNCH OFFER (real deadline) ==== */
-const OFFER_END = new Date("2026-12-22T23:59:59+05:30");   // offer really ends here
-const NORMAL = { Starter:"99", Pro:"299", Complete:"499" };   // prices after the offer
-(function(){
-  const cd=document.getElementById('cd'), ends=document.getElementById('offerEnds');
-  if(ends) ends.textContent='Ends '+OFFER_END.toLocaleString('en-IN',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit',timeZone:'Asia/Kolkata'})+' IST · then prices go back to normal';
-  function endOffer(){
-    document.getElementById('offer').style.display='none';
-    document.querySelectorAll('.plan').forEach(pl=>{
-      const b=pl.querySelector('.buy'); const n=NORMAL[b.dataset.plan]; if(!n) return;
-      pl.querySelector('.price').textContent='₹'+n;
-      pl.querySelectorAll('.badge.save').forEach(x=>x.remove());
-      b.dataset.amount=n; b.textContent='Buy for ₹'+n;
-    });
-    document.querySelectorAll('.fromp').forEach(e=>e.textContent=e.textContent.replace('₹59','₹'+NORMAL.Starter));
-    const u=document.getElementById('upNote'); if(u) u.innerHTML=u.innerHTML.replace('₹100','₹'+(NORMAL.Pro-NORMAL.Starter));
-    const f=document.getElementById('faqPlans'); if(f) f.textContent='Starter ₹'+NORMAL.Starter+' to try, Pro ₹'+NORMAL.Pro+' for the full course, Complete ₹'+NORMAL.Complete+' for the full course plus faceless reels and support.';
-  }
-  const pad=v=>String(v).padStart(2,'0');
-  function tick(){
-    let s=Math.floor((OFFER_END-Date.now())/1000);
-    if(s<=0){ clearInterval(t); endOffer(); return; }
-    const d=Math.floor(s/86400); s%=86400; const h=Math.floor(s/3600); s%=3600; const m=Math.floor(s/60); s%=60;
-    if(cd) cd.innerHTML='<span>'+d+'<small>d</small></span><span>'+pad(h)+'<small>h</small></span><span>'+pad(m)+'<small>m</small></span><span>'+pad(s)+'<small>s</small></span>';
-  }
-  const t=setInterval(tick,1000); tick();
-})();
 /* ==== YOUR DETAILS ==== */
 const UPI_ID   = "shimilshaji9-1@oksbi";   // your UPI ID
 const WHATSAPP = "917356161579";           // with country code, no +
