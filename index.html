@@ -322,7 +322,7 @@ footer{padding:0 0 50px;text-align:center;color:var(--muted);font-size:13px}
 <section class="block" id="plans"><div class="wrap">
 <div class="eyebrow">Pricing</div>
 <h2>Choose your plan</h2>
-<div class="offer" id="offer">🎉 <b>Launch offer</b> ends in <span class="cd" id="cd"></span><span class="ends" id="offerEnds"></span></div>
+<div class="offer" id="offer">🎉 <b>Launch offer</b></div>
 <div class="plans">
 <div class="plan"><div class="name">Starter <span class="badge save">40% OFF</span></div><div class="price"><s class="was">₹99</s>₹59</div><div class="sub">Try it first</div>
 <ul><li>Module 1 — Getting Started</li><li>Module 2 — Claude Setup</li><li>Prompt cheat sheet</li><li class="no">Full editing method</li><li class="no">Skill file</li></ul>
@@ -483,8 +483,8 @@ n.querySelector('.nx').onclick=hide; setTimeout(hide,11000);})();
 const OFFER_END = new Date("2026-12-22T23:59:59+05:30");   // offer really ends here
 const NORMAL = { Starter:"99", Pro:"299", Complete:"499" };   // prices after the offer
 (function(){
-  const cd=document.getElementById('cd'); if(!cd) return;
-  document.getElementById('offerEnds').textContent='Ends '+OFFER_END.toLocaleString('en-IN',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit',timeZone:'Asia/Kolkata'})+' IST · then prices go back to normal';
+  const cd=document.getElementById('cd'), ends=document.getElementById('offerEnds');
+  if(ends) ends.textContent='Ends '+OFFER_END.toLocaleString('en-IN',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit',timeZone:'Asia/Kolkata'})+' IST · then prices go back to normal';
   function endOffer(){
     document.getElementById('offer').style.display='none';
     document.querySelectorAll('.plan').forEach(pl=>{
@@ -502,7 +502,7 @@ const NORMAL = { Starter:"99", Pro:"299", Complete:"499" };   // prices after th
     let s=Math.floor((OFFER_END-Date.now())/1000);
     if(s<=0){ clearInterval(t); endOffer(); return; }
     const d=Math.floor(s/86400); s%=86400; const h=Math.floor(s/3600); s%=3600; const m=Math.floor(s/60); s%=60;
-    cd.innerHTML='<span>'+d+'<small>d</small></span><span>'+pad(h)+'<small>h</small></span><span>'+pad(m)+'<small>m</small></span><span>'+pad(s)+'<small>s</small></span>';
+    if(cd) cd.innerHTML='<span>'+d+'<small>d</small></span><span>'+pad(h)+'<small>h</small></span><span>'+pad(m)+'<small>m</small></span><span>'+pad(s)+'<small>s</small></span>';
   }
   const t=setInterval(tick,1000); tick();
 })();
