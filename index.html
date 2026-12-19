@@ -445,6 +445,7 @@ n.querySelector('.nx').onclick=hide; setTimeout(hide,11000);})();
 const UPI_ID   = "shimilshaji9-1@oksbi";   // your UPI ID
 const WHATSAPP = "917356161579";           // with country code, no +
 const QR_IMAGE = "images/upi-qr.jpg";      // UPI QR image
+const QR_BY_AMOUNT = { "159":"images/upi-qr-159.jpg" };  // amount-set QR per plan (others use QR_IMAGE)
 const TIMER_SECONDS = 180;                 // popup closes after this
 /* ====================== */
 const m=document.getElementById('pay');let tInt=null;
@@ -460,7 +461,7 @@ function openPay(plan,amt){
   document.getElementById('stepAmt').textContent='₹'+amt;
   document.getElementById('upiId').textContent=UPI_ID;
   document.getElementById('copyUpi').textContent='Copy';
-  document.getElementById('qrBox').innerHTML='<img src="'+QR_IMAGE+'" alt="UPI QR code">';
+  document.getElementById('qrBox').innerHTML='<img src="'+(QR_BY_AMOUNT[amt]||QR_IMAGE)+'" alt="UPI QR code">';
   document.getElementById('waBtn').href='https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent('Hi, I paid ₹'+amt+' for the Claude AI Mastery '+plan+' plan. Here is the screenshot.');
   m.classList.add('open');startTimer();
 }
