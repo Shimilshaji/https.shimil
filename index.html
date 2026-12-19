@@ -132,6 +132,9 @@ footer{padding:0 0 50px;text-align:center;color:var(--muted);font-size:13px}
 .sticky a{display:block;background:var(--accent);color:#fff;text-align:center;font-weight:800;padding:14px;border-radius:14px;text-decoration:none;box-shadow:0 10px 24px rgba(255,90,54,.35)}
 .inst{display:flex;gap:22px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:22px;padding:26px;margin-top:10px}
 .av{flex:0 0 84px;height:84px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;font-weight:850;font-size:30px;display:flex;align-items:center;justify-content:center}
+.insts{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:10px}.insts .inst{margin-top:0}
+.av2{background:linear-gradient(135deg,#7c5cff,#c86bff)}
+@media(max-width:700px){.insts{grid-template-columns:1fr}}
 .inst h3{font-size:22px}.inst p{color:var(--muted);margin-top:4px}
 .price .was{font-size:22px;font-weight:700;color:#a0a6b4;margin-right:10px;vertical-align:middle;letter-spacing:0}
 .plan.pop .price .was{color:#7d86a3}
@@ -378,8 +381,11 @@ footer{padding:0 0 50px;text-align:center;color:var(--muted);font-size:13px}
 </div></section>
 
 <section class="block"><div class="wrap">
-<div class="eyebrow">Your instructor</div>
-<div class="inst"><div class="av">SS</div><div><h3>Shimil Shaji</h3><p>Creator of Claude AI Mastery. The full course is taught by Shimil, step by step, in Malayalam.</p></div></div>
+<div class="eyebrow">Your instructors</div>
+<div class="insts">
+<div class="inst"><div class="av">SS</div><div><h3>Shimil Shaji</h3><p>Creator of Claude AI Mastery. Teaches the course step by step, in Malayalam.</p></div></div>
+<div class="inst"><div class="av av2">A</div><div><h3>Aiswarya</h3><p>Co-instructor. Teaches the course with Shimil, in Malayalam.</p></div></div>
+</div>
 </div></section>
 
 <div class="wrap">
