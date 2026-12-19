@@ -1,170 +1,431 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>http.shimil | Tech Creator</title>
-<meta name="description" content="Official website of https.shimil: software, apps, movie picks and all social links in one place.">
-<meta name="theme-color" content="#0c1022">
-<meta property="og:title" content="https.shimil | Tech Creator">
-<meta property="og:description" content="Software, apps, movie picks and all my links in one place.">
-<meta property="og:image" content="https://sreekuttan223.github.io/https.shimil/assets/avatar.jpg">
-<link rel="icon" href="assets/avatar.jpg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Turn your phone video into a professional Instagram reel with Claude AI. Taught in Malayalam. From ₹59.">
+<meta property="og:title" content="Claude AI Mastery — Edit Professional Reels with AI">
+<meta property="og:description" content="No editing skills needed. Taught in Malayalam. From ₹59.">
+<meta property="og:image" content="https://shimilshaji.github.io/https.shimil/images/poster-wide.png">
+<meta property="og:type" content="website">
+<title>Claude AI Mastery — Edit Professional Reels with AI</title>
 <style>
-:root{--bg:#0c1022;--sf:#151a30;--ln:#2a3050;--tx:#eef0fa;--mu:#9aa3c4;--ac:#ffd23f;--rd:#ff5a5f}
+:root{--bg:#FFF8F1;--ink:#16203A;--muted:#5B6478;--accent:#FF5A36;--accent2:#FFB547;--card:#fff;--line:#EADFD3}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font:400 16px/1.55 'Bricolage Grotesque',system-ui,sans-serif;background:var(--bg);color:var(--tx);min-height:100vh}
-a{color:inherit;text-decoration:none}
-a:focus-visible{outline:2px solid var(--ac);outline-offset:3px}
-.wrap{display:grid;grid-template-columns:minmax(280px,340px) 1fr;gap:64px;max-width:1080px;margin:0 auto;padding:64px 24px}
-aside{position:sticky;top:64px;align-self:start}
-.av{width:124px;height:124px;border-radius:50%;padding:4px;background:conic-gradient(var(--ac),var(--rd),var(--ac));box-shadow:0 0 44px rgba(255,90,95,.35)}
-.av img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:4px solid var(--bg);display:block}
-h1{font-size:clamp(2.5rem,5vw,3.5rem);font-weight:800;letter-spacing:-.035em;line-height:1;margin:26px 0 12px}
-h1 span{color:var(--mu);font-weight:400}
-.tag{color:var(--mu);max-width:30ch}
-.soc{display:flex;gap:10px;margin:24px 0}
-.soc a{width:44px;height:44px;border-radius:50%;border:1px solid var(--ln);display:grid;place-items:center;font-size:18px;transition:.2s}
-.soc a:hover{background:var(--ac);color:#111;border-color:var(--ac)}
-nav a{display:block;padding:10px 0;color:var(--mu);border-bottom:1px solid var(--ln);transition:.2s}
-nav a:hover{color:var(--tx);padding-left:8px}
-section{margin-bottom:52px;scroll-margin-top:32px}
-h2{font-size:1.7rem;font-weight:800;letter-spacing:-.02em}
-.note{color:var(--mu);font-size:.92rem;margin:4px 0 14px}
-h3{font-size:.95rem;font-weight:600;color:var(--mu);margin:22px 0 8px}
-.pn{background:var(--sf);border:1px solid var(--ln);border-radius:16px;overflow:hidden}
-.row{display:flex;align-items:center;gap:14px;padding:14px 18px;border-top:1px solid var(--ln);transition:background .2s}
-.row:first-child{border-top:0}
-a.row:hover{background:rgba(255,210,63,.07)}
-.ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:rgba(255,210,63,.12);color:var(--ac);flex:none}
-.tx{flex:1;min-width:0}
-.tx b{display:block;font-weight:600}
-.tx small{color:var(--mu)}
-.go{color:var(--mu);font-size:.8rem}
-.soon{opacity:.6}
-.soon em{font-style:normal;font-size:.78rem;border:1px solid var(--ln);border-radius:99px;padding:2px 12px;color:var(--mu)}
-footer{color:var(--mu);font-size:.85rem}
-aside>*,.row{animation:up .6s both;animation-delay:calc(var(--i,0)*70ms)}
-@keyframes up{from{opacity:0;transform:translateY(12px)}}
-.collab-card{padding:20px}
-.collab-intro{color:var(--mu);margin:4px 0 18px}
-.collab-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.collab-field{min-width:0}
-.collab-field.full{grid-column:1/-1}
-.collab-field label{display:block;margin-bottom:6px;font-size:.88rem;color:var(--mu)}
-.collab-field input,.collab-field select,.collab-field textarea{width:100%;padding:11px 12px;border:1px solid var(--ln);border-radius:10px;background:var(--bg);color:var(--tx);font:inherit}
-.collab-field textarea{min-height:100px;resize:vertical}
-.collab-field input:focus,.collab-field select:focus,.collab-field textarea:focus{outline:2px solid var(--ac);outline-offset:2px}
-.collab-submit{margin-top:16px;padding:11px 16px;border:0;border-radius:10px;background:var(--ac);color:#111;font:inherit;font-weight:800;cursor:pointer}
-.collab-hp{display:none!important}
-@media(max-width:520px){.collab-grid{grid-template-columns:1fr}.collab-field.full{grid-column:auto}}
-@media(max-width:820px){.wrap{grid-template-columns:1fr;gap:36px;padding:40px 20px}aside{position:static}}
-@media(prefers-reduced-motion:reduce){aside>*,.row{animation:none}html{scroll-behavior:auto}}
-</style>
-</head>
-<body>
+body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;line-height:1.55}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:20px 0}
+.logo{font-weight:800;font-size:19px;letter-spacing:-.3px}
+.logo span{color:var(--accent)}
+.navbtn{background:var(--ink);color:#fff;text-decoration:none;font-weight:700;font-size:14px;padding:10px 18px;border-radius:30px}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:40px 0 70px}
+.pill{display:inline-flex;gap:8px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:30px;padding:6px 14px;font-size:14px;font-weight:600;color:var(--muted)}
+.pill b{width:8px;height:8px;border-radius:50%;background:var(--accent);display:inline-block}
+h1{font-size:clamp(38px,5.6vw,64px);line-height:1.02;letter-spacing:-1.5px;margin:18px 0 18px;font-weight:850}
+.hl{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:19px;color:var(--muted);max-width:520px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;text-decoration:none;font-weight:700;font-size:17px;padding:15px 28px;border-radius:14px;border:0;cursor:pointer;text-align:center}
+.btn.main{background:var(--accent);color:#fff;box-shadow:0 10px 24px rgba(255,90,54,.28)}
+.btn.soft{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.trust{display:flex;gap:22px;flex-wrap:wrap;margin-top:26px;color:var(--muted);font-size:14px;font-weight:600}
+.trust span:before{content:"✓ ";color:var(--accent)}
+/* phone mockups */
+.phones{position:relative;height:440px}
+.phone{position:absolute;width:200px;height:400px;border-radius:34px;background:var(--ink);padding:10px;box-shadow:0 24px 50px rgba(22,32,58,.25)}
+.phone .scr{width:100%;height:100%;border-radius:26px;overflow:hidden;position:relative;display:flex;flex-direction:column;justify-content:flex-end;padding:16px}
+.p1{left:0;top:40px;transform:rotate(-6deg)}
+.p1 .scr{background:linear-gradient(#cfd3da,#9aa1ad)}
+.p2{right:10px;top:0;transform:rotate(5deg)}
+.p2 .scr{background:linear-gradient(160deg,#2b1055,#ff5a36 120%)}
+.lbl{position:absolute;top:14px;left:14px;font-size:11px;font-weight:800;letter-spacing:1px;padding:4px 9px;border-radius:20px}
+.p1 .lbl{background:#fff;color:var(--muted)}
+.p2 .lbl{background:var(--accent2);color:var(--ink)}
+.p1 .cap{background:#fff;color:#333;font-size:11px;padding:4px 6px;border-radius:4px;align-self:center}
+.p2 .title{color:#fff;font-weight:850;font-size:24px;line-height:1.05}
+.p2 .title span{color:var(--accent2)}
+.p2 .cap{margin-top:12px;background:var(--accent2);color:var(--ink);font-weight:800;font-size:13px;padding:6px 8px;border-radius:8px;align-self:flex-start}
+.p2 .fx{position:absolute;top:70px;right:16px;font-size:26px}
+.scr video{position:absolute;z-index:0}
+.scr video.full{inset:0;width:100%;height:100%;object-fit:cover}
+.scr .lbl{z-index:2}
+.p1 .scr,.p2 .scr{background:#000}
+.sound{position:absolute;bottom:12px;right:12px;z-index:3;background:rgba(0,0,0,.55);color:#fff;border:0;border-radius:20px;font-size:12px;font-weight:700;padding:5px 10px;cursor:pointer}
+.scriptcard{position:absolute;inset:0;z-index:1;display:none;flex-direction:column;justify-content:center;padding:22px 16px;background:linear-gradient(170deg,#fffdf9,#f3ebe1);color:var(--ink);text-align:left}
+.scriptcard.on{display:flex}
+.sc-ic{font-size:26px}
+.scriptcard b{font-size:16px;margin:6px 0 8px}
+.scriptcard p{font-size:12px;line-height:1.5;color:var(--muted);background:#fff;border:1px dashed var(--line);border-radius:10px;padding:10px}
+.sc-voice{margin-top:14px;font-size:11.5px;font-weight:700}
+.sc-wave{display:flex;gap:3px;align-items:center;height:28px;margin-top:6px}
+.sc-wave i{display:block;width:4px;border-radius:3px;background:var(--accent);animation:wv 1s ease-in-out infinite}
+.sc-wave i:nth-child(odd){animation-delay:.25s}.sc-wave i:nth-child(3n){animation-delay:.5s}
+@keyframes wv{0%,100%{height:6px}50%{height:26px}}
+.arrowtag .clogo{display:inline-block;width:26px;height:26px;border-radius:50%;overflow:hidden;position:relative;vertical-align:middle;margin:-4px 8px -4px -4px;background:#FFF4EF}
+.arrowtag .clogo img{position:absolute;width:72%;height:72%;left:14%;top:14%}
+.notif{position:absolute;left:50%;top:-18px;z-index:5;width:min(330px,92%);display:flex;gap:10px;align-items:flex-start;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:18px;padding:11px 32px 11px 11px;box-shadow:0 14px 34px rgba(22,32,58,.16);font-size:13px;line-height:1.4;opacity:0;transform:translate(-50%,-14px) scale(.96);pointer-events:none;transition:opacity .45s ease,transform .45s cubic-bezier(.2,.9,.3,1.2)}
+.notif.show{opacity:1;transform:translate(-50%,0) scale(1);pointer-events:auto}
+.notif .nav{flex:0 0 34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center}
+.notif b{font-size:13.5px}.notif .now{color:#9aa1ad;font-size:12px}
+.notif p{color:var(--ink);margin-top:2px}
+.notif .nx{position:absolute;top:6px;right:8px;background:none;border:0;color:#9aa1ad;font-size:18px;cursor:pointer;line-height:1}
+@media(max-width:600px){.notif{top:-30px}}
+.arrowtag{position:absolute;left:50%;top:190px;transform:translateX(-50%);background:#fff;border:1.5px solid var(--line);border-radius:30px;padding:8px 14px;font-weight:800;font-size:14px;z-index:2;box-shadow:0 8px 20px rgba(0,0,0,.08)}
+section.block{padding:70px 0;border-top:1px solid var(--line)}
+.eyebrow{color:var(--accent);font-weight:800;font-size:13px;letter-spacing:1.5px;text-transform:uppercase}
+h2{font-size:clamp(30px,4vw,44px);letter-spacing:-1px;line-height:1.1;margin:8px 0 34px;font-weight:850}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;counter-reset:s}
+.step{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 18px;position:relative}
+.step:before{counter-increment:s;content:counter(s);display:flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:12px;background:var(--ink);color:#fff;font-weight:800;margin-bottom:14px}
+.step h3{font-size:17px;margin-bottom:6px}
+.step p{font-size:14px;color:var(--muted)}
+.learn{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.lc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.lc .ic{font-size:26px}
+.lc h3{font-size:17px;margin:10px 0 6px}
+.lc p{font-size:14.5px;color:var(--muted)}
+.lc.bonus{background:var(--ink);color:#fff;border-color:var(--ink)}
+.lc.bonus p{color:#c5cbe0}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:stretch}
+.plan{background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:26px 24px;display:flex;flex-direction:column}
+.plan.pop{background:var(--ink);color:#fff;border-color:var(--ink);transform:translateY(-10px);box-shadow:0 24px 50px rgba(22,32,58,.22)}
+.plan .name{font-weight:800;font-size:18px;display:flex;align-items:center;gap:8px}
+.badge{background:var(--accent2);color:var(--ink);font-size:11px;font-weight:800;padding:3px 9px;border-radius:20px}
+.price{font-size:52px;font-weight:850;letter-spacing:-1.5px;margin:10px 0 0}
+.plan .sub{font-size:14px;color:var(--muted);margin-bottom:16px}
+.plan.pop .sub{color:#b8bfd6}
+.plan ul{list-style:none;flex:1}
+.plan li{padding:7px 0 7px 28px;position:relative;font-size:15px}
+.plan li:before{content:"✓";position:absolute;left:0;top:6px;width:19px;height:19px;border-radius:50%;background:#FFE7DF;color:var(--accent);font-size:12px;font-weight:900;display:flex;align-items:center;justify-content:center}
+.plan.pop li:before{background:rgba(255,181,71,.2);color:var(--accent2)}
+.plan li.no{color:#a0a6b4;text-decoration:line-through}
+.plan li.no:before{content:"✕";background:#E5484D;color:#fff;font-size:11px}
+.plan.pop li.no:before{background:#E5484D;color:#fff}
+.plan .btn{margin-top:20px;width:100%}
+.plan .btn.soft{border-color:var(--ink)}
+.small{font-size:13.5px;color:var(--muted);margin-top:18px;text-align:center}
+.warn{margin-top:26px;background:#FFF1D6;border:1px solid #F3D08B;border-radius:16px;padding:18px 22px;font-size:15px}
+.faq{max-width:760px}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:10px;padding:18px 22px}
+summary{cursor:pointer;font-weight:700;font-size:16.5px;list-style:none;display:flex;justify-content:space-between}
+summary:after{content:"+";color:var(--accent);font-size:22px;line-height:1}
+details[open] summary:after{content:"–"}
+details p{margin-top:10px;color:var(--muted)}
+.final{background:var(--ink);color:#fff;border-radius:28px;padding:50px 30px;text-align:center;margin:20px 0 60px}
+.final h2{margin-bottom:12px}
+.final p{color:#b8bfd6}
+footer{padding:0 0 50px;text-align:center;color:var(--muted);font-size:13px}
+.sticky{position:fixed;left:12px;right:12px;bottom:12px;display:none;z-index:20}
+.sticky a{display:block;background:var(--accent);color:#fff;text-align:center;font-weight:800;padding:14px;border-radius:14px;text-decoration:none;box-shadow:0 10px 24px rgba(255,90,54,.35)}
+.inst{display:flex;gap:22px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:22px;padding:26px;margin-top:10px}
+.av{flex:0 0 84px;height:84px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;font-weight:850;font-size:30px;display:flex;align-items:center;justify-content:center}
+.inst h3{font-size:22px}.inst p{color:var(--muted);margin-top:4px}
+.price .was{font-size:22px;font-weight:700;color:#a0a6b4;margin-right:10px;vertical-align:middle;letter-spacing:0}
+.plan.pop .price .was{color:#7d86a3}
+.offer{display:inline-block;background:#FFE7DF;color:#c0321a;border:1px dashed var(--accent);border-radius:30px;padding:8px 18px;font-size:15px;margin:-14px 0 30px}
+.badge.save{background:#E5484D;color:#fff}
+.wafloat{position:fixed;right:20px;bottom:22px;z-index:30;width:58px;height:58px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 26px rgba(37,211,102,.45);text-decoration:none;transition:transform .2s ease}
+.wafloat:hover{transform:scale(1.08)}
+.wafloat:before{content:"";position:absolute;inset:0;border-radius:50%;background:#25D366;z-index:-1;animation:waping 2.4s ease-out infinite}
+@keyframes waping{0%{transform:scale(1);opacity:.5}100%{transform:scale(1.6);opacity:0}}
+.watip{position:absolute;right:68px;white-space:nowrap;background:var(--ink);color:#fff;font-size:13px;font-weight:700;padding:7px 12px;border-radius:10px;opacity:0;transform:translateX(6px);transition:.2s;pointer-events:none}
+.wafloat:hover .watip{opacity:1;transform:none}
+@media(max-width:600px){.wafloat{bottom:84px;right:14px;width:52px;height:52px}}
+.wafloat{border:0;cursor:pointer}
+.chatreq{position:fixed;right:20px;bottom:92px;z-index:31;width:min(340px,calc(100% - 28px));background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 24px 50px rgba(22,32,58,.22);opacity:0;transform:translateY(12px) scale(.97);pointer-events:none;transition:.25s ease}
+.chatreq.open{opacity:1;transform:none;pointer-events:auto}
+.chatreq .cx{position:absolute;top:8px;right:12px;background:none;border:0;font-size:24px;color:#9aa1ad;cursor:pointer}
+.crh{display:flex;gap:10px;margin-bottom:12px;padding-right:18px}
+.crh .nav{flex:0 0 36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center}
+.crh b{font-size:16px}.crh p{font-size:13px;color:var(--muted);margin-top:2px}
+.chatreq label{display:block;font-size:12.5px;font-weight:700;color:var(--muted);margin-top:10px}
+.chatreq input,.chatreq select,.chatreq textarea{display:block;width:100%;margin-top:4px;font:inherit;font-size:14.5px;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:9px 11px;background:var(--bg)}
+.chatreq textarea{resize:vertical}
+.chatreq .btn{width:100%;margin-top:14px;font-size:15px;padding:12px}
+.crok{margin-top:12px;background:#E7F8EE;color:#127a3c;border-radius:10px;padding:10px;font-size:14px;font-weight:700;text-align:center}
+.crn{font-size:11.5px;color:#9aa1ad;margin-top:8px;text-align:center}
+@media(max-width:600px){.chatreq{right:14px;bottom:146px}}
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(22,32,58,.55);backdrop-filter:blur(3px);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
+.modal.open{display:flex}
+.sheet{background:#fff;border-radius:24px;max-width:400px;width:100%;padding:26px 24px;position:relative;max-height:94vh;overflow:auto;text-align:center;box-shadow:0 30px 60px rgba(0,0,0,.25)}
+.x{position:absolute;top:10px;right:14px;background:none;border:0;color:#999;font-size:30px;cursor:pointer}
+.sheet h3{font-size:20px}
+.amt{font-size:44px;font-weight:850;color:var(--accent);margin:2px 0 8px}
+.timer{display:inline-block;background:#FFF1D6;color:#8a5a00;border-radius:20px;padding:4px 14px;font-size:14px;font-weight:700;margin-bottom:12px}
+.timer.low{background:#FFE1DA;color:#c0321a}
+.qr{width:240px;height:268px;margin:0 auto;border:1px solid var(--line);border-radius:16px;padding:10px;background:#fff}
+.qr img{width:100%;height:100%;object-fit:contain}
+.ptext{margin-top:12px;font-size:14.5px;color:var(--muted)}
+.sheet .btn{display:block;margin-top:14px;width:100%}
+.wa{background:#25D366;color:#fff}
+.upi{margin-top:12px;font-size:14px;color:var(--muted)}
+.upi code{background:var(--bg);border:1px solid var(--line);padding:3px 8px;border-radius:6px;color:var(--ink);font-weight:700}
+.copy{background:none;border:1px solid var(--line);border-radius:6px;padding:3px 10px;margin-left:6px;cursor:pointer;font-size:13px}
+.note{font-size:12.5px;color:#999;margin-top:12px}
+@media(max-width:900px){
+ .hero{grid-template-columns:1fr}
+ .phones{height:420px;max-width:420px;margin:0 auto;width:100%}
+ .steps{grid-template-columns:1fr 1fr}
+ .learn{grid-template-columns:1fr 1fr}
+ .plans{grid-template-columns:1fr}
+ .plan.pop{transform:none}
+}
+@media(max-width:600px){
+ .steps,.learn{grid-template-columns:1fr}
+ .navbtn{display:none}
+ .sticky{display:block}
+ footer{padding-bottom:90px}
+ .phone{width:160px;height:320px}
+ .phones{height:360px}
+ .arrowtag{top:auto;bottom:0}
+ .p2 .title{font-size:18px}
+ .p2 .cap{font-size:11px}
+ .p2 .fx{top:56px;font-size:20px}
+}
+
+/* ===== animations ===== */
+@keyframes floatA{0%,100%{transform:rotate(-6deg) translateY(0)}50%{transform:rotate(-6deg) translateY(-12px)}}
+@keyframes floatB{0%,100%{transform:rotate(5deg) translateY(0)}50%{transform:rotate(5deg) translateY(-16px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pop{0%,100%{box-shadow:0 8px 20px rgba(0,0,0,.08),0 0 0 0 rgba(255,90,54,.18)}50%{box-shadow:0 8px 20px rgba(0,0,0,.08),0 0 0 6px rgba(255,90,54,0)}}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes shine{to{background-position:200% center}}
+@keyframes dot{0%,100%{opacity:1}50%{opacity:.25}}
+.p1{animation:floatA 5s ease-in-out infinite}
+.p2{animation:floatB 5s ease-in-out infinite .8s}
+.arrowtag{animation:pop 3s ease-out infinite}
+.arrowtag .clogo img{animation:spinc 14s linear infinite;transform-origin:50% 50%}
+@keyframes spinc{to{transform:rotate(360deg)}}
+.hl{background-size:200% auto;background-image:linear-gradient(90deg,var(--accent),var(--accent2),var(--accent));animation:shine 4s linear infinite}
+.pill b{animation:dot 1.4s ease-in-out infinite}
+.hero>div:first-child>*{opacity:0;animation:rise .7s ease-out forwards}
+.hero>div:first-child>*:nth-child(2){animation-delay:.1s}.hero>div:first-child>*:nth-child(3){animation-delay:.2s}
+.hero>div:first-child>*:nth-child(4){animation-delay:.3s}.hero>div:first-child>*:nth-child(5){animation-delay:.4s}
+.phones{opacity:0;animation:rise .9s ease-out .3s forwards}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+.plan.pop.reveal.in{transform:translateY(-10px)}
+@media(max-width:900px){.plan.pop.reveal.in{transform:none}}
+.btn{transition:transform .2s ease,box-shadow .2s ease}
+.btn:hover{transform:translateY(-3px)}
+.btn.main:hover{box-shadow:0 16px 30px rgba(255,90,54,.4)}
+.step,.lc,.plan:not(.pop){transition:transform .25s ease,box-shadow .25s ease,opacity .7s ease}
+.step:hover,.lc:hover,.plan:not(.pop):hover{transform:translateY(-6px);box-shadow:0 18px 34px rgba(22,32,58,.1)}
+.sheet{animation:rise .35s ease-out}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.hero>div:first-child>*,.phones,.reveal{opacity:1!important;transform:none}}
+</style></head><body>
+
 <div class="wrap">
-  <aside>
-    <div class="av">
-      <img src="https://raw.githubusercontent.com/Sreekuttan223/https.shimil/7ec1b8534ac69be697ec45a0b6372b6850b804bc/858386340_18011719449002853_2743223700992318217_n.jpg" alt="https.shimil profile photo">
-    </div>
-    <h1>
-      <span>http.</span>shimil
-      <svg class="verified-tick" viewBox="0 0 24 24" width="24" height="24" aria-label="Verified">
-        <path fill="#1877F2" d="M12 1.8 15 3.1 18.2 3.2 19.2 6.1 21.6 8.2 20.8 11.3 21.6 14.4 19.2 16.5 18.2 19.4 15 19.5 12 21 9 19.5 5.8 19.4 4.8 16.5 2.4 14.4 3.2 11.3 2.4 8.2 4.8 6.1 5.8 3.2 9 3.1Z"/>
-        <path d="m7.5 11.5 3 3 6-6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
-    </h1>
-    <p class="tag">Tech creator. Software, apps and movie picks, all in one place.</p>
-    <div class="soc">
-      <a href="https://www.youtube.com/@shimil_yt" aria-label="YouTube" target="_blank" rel="noopener"><i class="fa-brands fa-youtube"></i></a>
-      <a href="https://www.instagram.com/http.shimil/" aria-label="Instagram" target="_blank" rel="noopener"><i class="fa-brands fa-instagram"></i></a>
-      <a href="https://www.facebook.com/share/18hH4Bvv18/?mibextid=wwXIfr" aria-label="Facebook" target="_blank" rel="noopener"><i class="fa-brands fa-facebook"></i></a>
-    </div>
-    <nav aria-label="Sections">
-      <a href="#software">Software</a>
-      <a href="#movies">Movies</a>
-      <a href="#pixprompt">PixPrompt</a>
-      <a href="#apps">Apps</a>
-      <a href="#socials">Socials</a>
-      <a href="#collaborations">Brand Collaborations</a>
-    </nav>
-  </aside>
-  <main id="app"></main>
+<nav><div class="logo">Claude AI <span>Mastery</span> <small style="font-weight:600;color:var(--muted);font-size:13px">by Shimil Shaji</small></div><a class="navbtn" href="#plans">Join from ₹59</a></nav>
+
+<header class="hero">
+<div>
+<span class="pill"><b></b>Recorded video course · Taught in Malayalam · No editing skills needed</span>
+<h1>Turn your phone video into a <span class="hl">professional reel</span> with AI</h1>
+<p class="lead">Captions, motion titles, animations and sound effects — Claude AI does the editing. No CapCut, Premiere Pro or After Effects needed — no video editing skills required.</p>
+<div class="cta"><a class="btn main" href="#plans">See plans — from ₹59</a><a class="btn soft" href="#how">How it works</a></div>
+<div class="trust"><span>No CapCut, Premiere Pro or After Effects</span><span>No video editing skills</span><span>Malayalam captions</span><span>Ready skill file</span></div>
 </div>
+<div class="phones" aria-label="Before and after: plain AI edit vs. course method">
+<div class="notif" id="notif" role="status"><span class="nav">SS</span><div><b>Shimil Shaji</b> <span class="now">· now</span><p>🎬 These are my own videos — real before/after outputs I edited with Claude AI.</p></div><button class="nx" aria-label="Close">×</button></div>
+<div class="phone p1"><div class="scr"><video class="crop" id="beforeVid" src="videos/before.mp4" data-crop="0.643,0.941,0.12,0.938" autoplay muted loop playsinline preload="auto"></video><span class="lbl" id="beforeLbl">BEFORE</span><div class="scriptcard" id="scriptCard"><div class="sc-ic">📝</div><b>Just a script</b><p id="scriptText"></p><div class="sc-voice">🎙️ AI voice · ElevenLabs</div><div class="sc-wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div></div>
+<div class="arrowtag"><span class="clogo"><img src="images/claude-star.png" alt=""></span>Claude AI</div>
+<div class="phone p2"><div class="scr"><video class="full" id="afterVid" src="videos/after.mp4" autoplay muted playsinline preload="auto"></video><button class="sound" type="button">🔇 Tap for sound</button><span class="lbl" id="afterLbl">AFTER</span></div></div>
+</div>
+</header>
+</div>
+
+<section class="block" id="how"><div class="wrap">
+<div class="eyebrow">How it works</div>
+<h2>From phone video to reel in 5 steps</h2>
+<div class="steps">
+<div class="step"><h3>Shoot</h3><p>Record a simple talking video or voice-over on your phone.</p></div>
+<div class="step"><h3>Reference</h3><p>Pick a motion graphics style you like on Pinterest.</p></div>
+<div class="step"><h3>Script</h3><p>Make an error-free Malayalam timecoded script with Gemini.</p></div>
+<div class="step"><h3>Ask Claude</h3><p>Put your files in one folder and give Claude one clear prompt.</p></div>
+<div class="step"><h3>Feedback &amp; post</h3><p>Fix things by voice in Malayalam, then upload the master file.</p></div>
+</div>
+</div></section>
+
+<section class="block"><div class="wrap">
+<div class="eyebrow">Curriculum</div>
+<h2>What you'll learn</h2>
+<div class="learn">
+<div class="lc"><div class="ic">⚙️</div><h3>Claude setup</h3><p>HyperFrames plugin and a ready-made reel-editor skill. Set up once.</p></div>
+<div class="lc"><div class="ic">🎨</div><h3>Copy any style</h3><p>Pick a motion graphics style on Pinterest and have Claude copy it.</p></div>
+<div class="lc"><div class="ic">🔤</div><h3>Correct Malayalam captions</h3><p>An error-free timecoded script made with Gemini.</p></div>
+<div class="lc"><div class="ic">⚡</div><h3>One prompt, full reel</h3><p>9:16, captions, sound effects, logo and screen recording.</p></div>
+<div class="lc"><div class="ic">🎙️</div><h3>Voice feedback</h3><p>Improve your video just by speaking in Malayalam.</p></div>
+<div class="lc bonus"><div class="ic">🎁</div><h3>BONUS: Faceless reels</h3><p>No face, no recording — AI voice with ElevenLabs plus animation (Complete plan).</p></div>
+</div>
+</div></section>
+
+<section class="block" id="plans"><div class="wrap">
+<div class="eyebrow">Pricing</div>
+<h2>Choose your plan</h2>
+<div class="offer">🎉 <b>Launch offer</b> — special prices for a limited time</div>
+<div class="plans">
+<div class="plan"><div class="name">Starter <span class="badge save">40% OFF</span></div><div class="price"><s class="was">₹99</s>₹59</div><div class="sub">Try it first</div>
+<ul><li>Module 1 — Getting Started</li><li>Module 2 — Claude Setup</li><li>Prompt cheat sheet</li><li class="no">Full editing method</li><li class="no">Skill file</li></ul>
+<a class="btn soft buy" href="#" data-plan="Starter" data-amount="59">Buy for ₹59</a></div>
+<div class="plan pop"><div class="name">Pro <span class="badge">MOST POPULAR</span> <span class="badge save">47% OFF</span></div><div class="price"><s class="was">₹299</s>₹159</div><div class="sub">The full reel editing course</div>
+<ul><li>All 12 lessons (Modules 1–5)</li><li>claude-reel-editor skill file</li><li>Full Course Guide PDF</li><li>Prompt cheat sheet</li><li class="no">Faceless bonus</li></ul>
+<a class="btn main buy" href="#" data-plan="Pro" data-amount="159">Buy for ₹159</a></div>
+<div class="plan"><div class="name">Complete <span class="badge save">40% OFF</span></div><div class="price"><s class="was">₹499</s>₹299</div><div class="sub">Everything + bonus + support</div>
+<ul><li>Everything in Pro</li><li>BONUS: Faceless Animation Video + ElevenLabs</li><li>Faceless Bonus Guide PDF</li><li>WhatsApp support group</li></ul>
+<a class="btn soft buy" href="#" data-plan="Complete" data-amount="299">Buy for ₹299</a></div>
+</div>
+<p class="small">Bought Starter? Upgrade to Pro by paying just ₹100 more. Digital product — no refunds.</p>
+<div class="warn"><b>Before you buy:</b> This is a <b>recorded video course</b> — there are no live classes. Watch the lessons any time, at your own pace. You need the <b>Claude Pro plan</b> (~₹2,000/month) to edit videos — it is not included in the course fee. You also need a Mac or Windows computer with the Claude desktop app. The Faceless bonus uses ElevenLabs (free to try; ~$6/month for commercial use).</div>
+</div></section>
+
+<section class="block"><div class="wrap">
+<div class="eyebrow">FAQ</div>
+<h2>Questions, answered</h2>
+<div class="faq">
+<details><summary>Are these live classes?</summary><p>No. This is a recorded video course. You get the recorded lessons and files after payment and can watch them any time. Questions can be asked on WhatsApp (Complete plan: support group).</p></details>
+<details><summary>Do I need editing experience?</summary><p>No. You don't need CapCut, Premiere Pro, After Effects or any video editing skills. Everything is taught step by step, in Malayalam.</p></details>
+<details><summary>Does it work on free Claude?</summary><p>No. You need Claude Pro (~₹2,000/month), which is not included in the course fee.</p></details>
+<details><summary>Can I do it on my phone?</summary><p>You can shoot on your phone, but editing needs a Mac or Windows computer.</p></details>
+<details><summary>Will the Malayalam captions be correct?</summary><p>Yes. The course shows you how to make an error-free script with Gemini.</p></details>
+<details><summary>Do I have to show my face?</summary><p>No. Voice-over videos work too, and the Complete plan teaches faceless reels.</p></details>
+<details><summary>Which plan should I choose?</summary><p>Starter ₹59 to try, Pro ₹159 for the full course, Complete ₹299 (launch offer) for the full course plus faceless reels and support.</p></details>
+<details><summary>Is there a refund?</summary><p>No. It's a digital product with instant access. If you had a payment or access issue, contact us on <a href="https://wa.me/917356161579">WhatsApp</a>.</p></details>
+</div>
+</div></section>
+
+<section class="block"><div class="wrap">
+<div class="eyebrow">Your instructor</div>
+<div class="inst"><div class="av">SS</div><div><h3>Shimil Shaji</h3><p>Creator of Claude AI Mastery. The full course is taught by Shimil, step by step, in Malayalam.</p></div></div>
+</div></section>
+
+<div class="wrap">
+<div class="final"><h2>Start making reels with AI today</h2><p>Recorded Malayalam course · Ready skill file · From ₹59</p><a class="btn main" href="#plans" style="margin-top:22px">Choose your plan</a></div>
+</div>
+
+<footer><div class="wrap">Claude AI Mastery by Shimil Shaji · Contact: <a href="https://wa.me/917356161579">WhatsApp +91 73561 61579</a><br><br>Recorded video course, not live classes. This is an independent course. It is not affiliated with or endorsed by Anthropic, HeyGen or ElevenLabs.</div></footer>
+<button type="button" class="wafloat" id="waOpen" aria-label="Request a chat"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path fill="#fff" d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.4.7 4.7 1.9 6.7L3 29l6.9-2.1c1.9 1 4 1.6 6.1 1.6 7 0 12.7-5.7 12.7-12.7S23 3 16 3zm0 23.2c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-4.1 1.2 1.2-4-.3-.4c-1.1-1.7-1.7-3.6-1.7-5.7C5.3 9.8 10.1 5.1 16 5.1s10.6 4.7 10.6 10.5S21.9 26.2 16 26.2zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.7 5 .8.3 1.4.5 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.1-.3-.2-.6-.4z"/></svg><span class="watip">Request a chat</span></button>
+<div class="chatreq" id="chatReq" role="dialog" aria-label="Request a chat">
+<button class="cx" type="button" aria-label="Close">×</button>
+<div class="crh"><span class="nav">SS</span><div><b>Request a chat</b><p>Send a request. Shimil will contact you when available — usually within a few hours.</p></div></div>
+<form id="crForm">
+<label>Your name<input id="crName" required maxlength="40" placeholder="Name"></label>
+<label>Your WhatsApp number<input id="crPhone" required inputmode="tel" maxlength="15" placeholder="10-digit number"></label>
+<label>Topic<select id="crTopic"><option>Which plan should I choose?</option><option>Payment / access problem</option><option>Question about the course</option><option>Other</option></select></label>
+<label>Your question<textarea id="crMsg" rows="3" maxlength="300" placeholder="Type your question"></textarea></label>
+<button class="btn wa" type="submit" id="crSend">Send request</button>
+<p class="crok" id="crOk" hidden>✅ Request sent! Shimil will contact you soon.</p>
+<p class="crn">Replies are not instant. Your details are used only to reply to you.</p>
+</form></div>
+<div class="sticky"><a href="#plans">Join now — from ₹59 →</a></div>
+
+<div class="modal" id="pay" role="dialog" aria-modal="true" aria-labelledby="payTitle">
+<div class="sheet">
+<button class="x" aria-label="Close">×</button>
+<h3 id="payTitle">Plan</h3>
+<div class="amt" id="payAmt">₹0</div>
+<div class="timer" id="timer">⏱ <b id="tLeft">03:00</b></div>
+<div class="qr" id="qrBox"></div>
+<p class="ptext">Scan with any UPI app and pay <b id="stepAmt"></b>. Then send the payment screenshot on WhatsApp.</p>
+<a class="btn wa" id="waBtn" href="#" target="_blank" rel="noopener">Send screenshot on WhatsApp</a>
+<div class="upi">UPI ID: <code id="upiId"></code><button class="copy" id="copyUpi">Copy</button></div>
+<p class="note"><b>Recorded video course — no live classes.</b><br>Digital product — no refunds. Claude Pro plan is separate.</p>
+</div></div>
 <script>
-const T='Telegram';
-const S=[
-{id:'software',t:'Software',n:'Editors and tools. Most links open Telegram.',g:[
- {n:'Photo editors',i:[
-  ['Adobe Photoshop','https://t.me/shimilphotoshop','fa-solid fa-image',T],
-  ['Adobe Lightroom','https://t.me/shimiladob','fa-solid fa-sliders',T]]},
- {n:'Video editors',i:[
-  ['Filmora 15','https://t.me/shimilshaji','fa-solid fa-film',T],
-  ['Adobe Premiere Pro','https://t.me/shimiladobe','fa-solid fa-clapperboard',T],
-  ['DaVinci Resolve','https://www.blackmagicdesign.com/in/products/davinciresolve','fa-solid fa-wand-magic-sparkles','Official site'],
-  ['CapCut','https://t.me/shimilcapcut/3','fa-solid fa-scissors',T]]},
- {n:'Games',i:[['Games','','fa-solid fa-gamepad','Coming soon']]}]},
-{id:'movies',t:'Movies',n:'These are third-party sites. Open them at your own risk.',g:[{i:[
-  ['TV Series Search Bot','https://t.me/TVSeriesSearchBot','fa-brands fa-telegram','Telegram bot'],
-  ['All-in-one movie site','https://www.bestfreestreaming.org/','fa-solid fa-globe','Website'],
-  ['Cineby','https://www.cineby.sc/','fa-solid fa-globe','Website'],
-  ['123 Movies','https://themoviedb.tv/','fa-solid fa-globe','Website'],
-  ['F Movies','https://goldmoviehd.net/','fa-solid fa-globe','Website']]}]},
-{id:'pixprompt',t:'PixPrompt',n:'AI prompts for ChatGPT and Gemini.',g:[{i:[
-  ['Visit PixPrompt','https://pixprompt.in/','fa-solid fa-wand-magic-sparkles','AI prompt gallery']
-]}]},
-{id:'apps',t:'Apps',n:'Mobile apps are on the way.',g:[{i:[
-  ['iOS app','','fa-brands fa-apple','Coming soon'],
-  ['Android app','','fa-brands fa-android','Coming soon']]}]},
-{id:'socials',t:'Socials',n:'Follow along for new posts and videos.',g:[{i:[
-  ['Instagram','https://www.instagram.com/http.shimil/','fa-brands fa-instagram','@http.shimil'],
-  ['YouTube','https://www.youtube.com/@shimil_yt','fa-brands fa-youtube','@shimil techy'],
-  ['Facebook','https://www.facebook.com/httpsshimil/?ref=NONE_xav_ig_profile_page_web#','fa-brands fa-facebook','http.shimil']]}]}
+
+/* fit a cropped region of a video into its phone screen */
+function fitCrop(v){if(!v.dataset.crop)return;const [x0,x1,y0,y1]=v.dataset.crop.split(',').map(Number);const s=v.parentElement,sw=s.clientWidth,sh=s.clientHeight,vw=v.videoWidth,vh=v.videoHeight;if(!vw)return;
+const k=Math.max(sw/((x1-x0)*vw),sh/((y1-y0)*vh));v.style.width=vw*k+'px';v.style.height=vh*k+'px';
+v.style.left=(sw/2-((x0+x1)/2)*vw*k)+'px';v.style.top=(sh/2-((y0+y1)/2)*vh*k)+'px';}
+document.querySelectorAll('video.crop').forEach(v=>{v.addEventListener('loadedmetadata',()=>fitCrop(v));if(v.readyState>0)fitCrop(v);addEventListener('resize',()=>fitCrop(v));});
+document.querySelectorAll('.sound').forEach(b=>b.onclick=()=>{const v=b.parentElement.querySelector('video');v.muted=!v.muted;if(!v.muted)v.play();b.textContent=v.muted?'🔇 Tap for sound':'🔊 Sound on';});
+
+/* Before/after pairs. The phones switch to the next pair when the AFTER video ends.
+   To add a pair: put the files in videos/ and add a line here.
+   crop = only needed when the BEFORE video is a screen recording (left,right,top,bottom as 0-1). */
+const PAIRS = [
+  { before: "videos/before.mp4",   crop: "0.643,0.941,0.12,0.938", after: "videos/after.mp4" },
+  { before: "videos/before-2.mp4", crop: "",                       after: "videos/after-2.mp4" },
+  // faceless reels: no raw video, BEFORE phone shows the script card instead
+  { script: "Normally, when you use CapCut… (just a script — no camera, no recording)", after: "videos/after-3.mp4" },
+  { script: "People now ask ChatGPT: \"Best salon near me?\" (just a script — no camera, no recording)", after: "videos/after-4.mp4" },
+  { script: "A story about school memories, told by an AI voice (just a script — no camera, no recording)", after: "videos/after-5.mp4" },
 ];
-const row=([t,u,i,s])=>{
-  const inner=`<span class="ic"><i class="${i}"></i></span><span class="tx"><b>${t}</b><small>${s}</small></span>`;
-  return u?`<a class="row" href="${u}" target="_blank" rel="noopener">${inner}<i class="fa-solid fa-arrow-up-right-from-square go"></i></a>`
-          :`<div class="row soon">${inner}<em>Soon</em></div>`;
-};
-document.getElementById('app').innerHTML=S.map(s=>`<section id="${s.id}"><h2>${s.t}</h2><p class="note">${s.n}</p>${s.g.map(g=>`${g.n?`<h3>${g.n}</h3>`:''}<div class="pn">${g.i.map(row).join('')}</div>`).join('')}</section>`).join('')
-  + `<section id="collaborations">
-    <h2>Brand Collaborations</h2>
-    <p class="collab-intro">Tell me about your brand and the collaboration you have in mind.</p>
-    <form class="pn collab-card" action="https://formsubmit.co/shimilshaji9@gmail.com" method="POST">
-      <input type="hidden" name="_subject" value="New Brand Collaboration Inquiry">
-      <div class="collab-hp" aria-hidden="true"><label>Leave this field empty<input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
-      <div class="collab-grid">
-        <div class="collab-field"><label for="brand-name">Brand / company</label><input id="brand-name" name="Brand" autocomplete="organization" required></div>
-        <div class="collab-field"><label for="contact-name">Contact person</label><input id="contact-name" name="Contact person" autocomplete="name" required></div>
-        <div class="collab-field"><label for="brand-email">Business email</label><input id="brand-email" type="email" name="email" autocomplete="email" required></div>
-        <div class="collab-field"><label for="brand-phone">Phone number</label><input id="brand-phone" type="tel" name="Phone number" autocomplete="tel"></div>
-        <div class="collab-field full">
-          <label for="collab-format">Collaboration format</label>
-          <select id="collab-format" name="Collaboration format" required>
-            <option value="" selected disabled>Select a format</option>
-            <option>Instagram Reel</option>
-            <option>Instagram Story</option>
-            <option>App or product demo</option>
-            <option>Review</option>
-            <option>Other / custom campaign</option>
-          </select>
-        </div>
-        <div class="collab-field full">
-          <label for="campaign-details">Campaign details</label>
-          <textarea id="campaign-details" name="Campaign details" placeholder="Share the product, timeline, and campaign goals"></textarea>
-        </div>
-      </div>
-      <button class="collab-submit" type="submit">Send collaboration inquiry</button>
-    </form>
-  </section>`
-  + '<footer>© 2026 http.shimil</footer>';
-document.querySelectorAll('aside>*,.row').forEach((e,i)=>e.style.setProperty('--i',Math.min(i,14)));
+(function(){
+  const bv=document.getElementById('beforeVid'), av=document.getElementById('afterVid'), card=document.getElementById('scriptCard');
+  const bl=document.getElementById('beforeLbl'), al=document.getElementById('afterLbl'); let i=0;
+  function show(p){
+    if(p.script){
+      bv.pause(); bv.style.visibility='hidden'; card.classList.add('on');
+      document.getElementById('scriptText').textContent=p.script; bl.textContent='BEFORE'; al.textContent='FACELESS REEL';
+    } else {
+      card.classList.remove('on'); bv.style.visibility=''; al.textContent='AFTER';
+      if(p.crop){bv.className='crop';bv.dataset.crop=p.crop;bv.addEventListener('loadedmetadata',()=>fitCrop(bv),{once:true});}
+      else{bv.className='full';delete bv.dataset.crop;bv.removeAttribute('style');}
+      bv.src=p.before; bv.play();
+    }
+    av.src=p.after; av.play();
+  }
+  av.addEventListener('ended',()=>{ if(PAIRS.length<2){av.currentTime=0;av.play();return;} i=(i+1)%PAIRS.length; show(PAIRS[i]); });
+  window.__showPair=k=>{i=k;show(PAIRS[k]);};
+})();
+
+/* scroll reveal */
+(function(){const els=document.querySelectorAll('.eyebrow,section.block h2,.step,.lc,.plan,.warn,details,.inst,.final');
+els.forEach((el,k)=>{el.classList.add('reveal');el.style.transitionDelay=((k%5)*80)+'ms';});
+if(!('IntersectionObserver' in window)){els.forEach(e=>e.classList.add('in'));return;}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const t=e.target;t.classList.add('in');io.unobserve(t);setTimeout(()=>t.style.transitionDelay='',1200);}}),{threshold:.12});
+els.forEach(e=>io.observe(e));})();
+
+/* "my own videos" notification near the phones */
+(function(){const n=document.getElementById('notif');if(!n)return;
+setTimeout(()=>n.classList.add('show'),1600);
+const hide=()=>n.classList.remove('show');
+n.querySelector('.nx').onclick=hide; setTimeout(hide,11000);})();
+/* ==== YOUR DETAILS ==== */
+const UPI_ID   = "shimilshaji9-1@oksbi";   // your UPI ID
+const WHATSAPP = "917356161579";           // with country code, no +
+const QR_IMAGE = "images/upi-qr.jpg";      // UPI QR image
+const TIMER_SECONDS = 180;                 // popup closes after this
+/* ====================== */
+const m=document.getElementById('pay');let tInt=null;
+function closePay(){m.classList.remove('open');clearInterval(tInt);}
+function startTimer(){
+  clearInterval(tInt);let left=TIMER_SECONDS;const el=document.getElementById('tLeft'),box=document.getElementById('timer');
+  const show=()=>{el.textContent=String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0');box.classList.toggle('low',left<=30);};
+  show();tInt=setInterval(()=>{left--;show();if(left<=0)closePay();},1000);
+}
+function openPay(plan,amt){
+  document.getElementById('payTitle').textContent=plan+' plan';
+  document.getElementById('payAmt').textContent='₹'+amt;
+  document.getElementById('stepAmt').textContent='₹'+amt;
+  document.getElementById('upiId').textContent=UPI_ID;
+  document.getElementById('copyUpi').textContent='Copy';
+  document.getElementById('qrBox').innerHTML='<img src="'+QR_IMAGE+'" alt="UPI QR code">';
+  document.getElementById('waBtn').href='https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent('Hi, I paid ₹'+amt+' for the Claude AI Mastery '+plan+' plan. Here is the screenshot.');
+  m.classList.add('open');startTimer();
+}
+document.querySelectorAll('.buy').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();openPay(b.dataset.plan,b.dataset.amount)}));
+document.getElementById('copyUpi').onclick=function(){navigator.clipboard&&navigator.clipboard.writeText(UPI_ID);this.textContent='Copied';};
+m.querySelector('.x').onclick=closePay;
+m.addEventListener('click',e=>{if(e.target===m)closePay()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closePay()});
+
+/* chat request panel -> your Google Sheet (Apps Script web app) */
+const SHEET_URL = "";   // paste the Web app URL that ends with /exec
+(function(){const p=document.getElementById('chatReq'),o=document.getElementById('waOpen');if(!p)return;
+const f=document.getElementById('crForm'),ok=document.getElementById('crOk'),send=document.getElementById('crSend');
+o.onclick=()=>{p.classList.toggle('open');if(p.classList.contains('open'))document.getElementById('crName').focus();};
+p.querySelector('.cx').onclick=()=>p.classList.remove('open');
+f.onsubmit=async e=>{e.preventDefault();
+ if(!SHEET_URL){alert('Request form is not connected yet.');return;}
+ const d=new URLSearchParams();
+ d.append('name',document.getElementById('crName').value.trim());
+ d.append('phone',document.getElementById('crPhone').value.trim());
+ d.append('topic',document.getElementById('crTopic').value);
+ d.append('question',document.getElementById('crMsg').value.trim()||'-');
+ send.disabled=true;send.textContent='Sending…';
+ try{await fetch(SHEET_URL,{method:'POST',mode:'no-cors',body:d});ok.hidden=false;f.reset();send.textContent='Sent';setTimeout(()=>{p.classList.remove('open');ok.hidden=true;send.disabled=false;send.textContent='Send request';},3500);}
+ catch(err){send.disabled=false;send.textContent='Send request';alert('Could not send. Please try again.');}
+};})();
 </script>
-</body>
-</html>
+</body></html>
