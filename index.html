@@ -471,7 +471,7 @@ m.addEventListener('click',e=>{if(e.target===m)closePay()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closePay()});
 
 /* chat request panel -> your Google Sheet (Apps Script web app) */
-const SHEET_URL = "";   // paste the Web app URL that ends with /exec
+const SHEET_URL = "https://script.google.com/macros/s/AKfycbwLsE_JY8xIztQnpORZdzcocCk3pvOMvPzvGxbNk4s5tO8aDHxVShNTPYhrRrV87d55/exec";   // paste the Web app URL that ends with /exec
 (function(){const p=document.getElementById('chatReq'),o=document.getElementById('waOpen');if(!p)return;
 const f=document.getElementById('crForm'),ok=document.getElementById('crOk'),send=document.getElementById('crSend');
 o.onclick=()=>{p.classList.toggle('open');if(p.classList.contains('open'))document.getElementById('crName').focus();};
