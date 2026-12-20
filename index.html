@@ -146,6 +146,14 @@ footer{padding:0 0 50px;text-align:center;color:var(--muted);font-size:13px}
 .dlbtns{display:flex;gap:10px}
 .dlbtn{display:inline-block;padding:10px 16px;border-radius:12px;font-weight:700;font-size:14px;text-decoration:none;background:var(--accent);color:#fff;white-space:nowrap}
 .dlbtn+.dlbtn{background:#1c2033}
+.plan{position:relative;padding-top:58px}
+.pdl{position:absolute;top:14px;right:14px;display:flex;align-items:center;gap:4px;background:#f4efe9;border-radius:12px;padding:3px}
+.pdl button{border:0;background:none;font:inherit;font-size:12px;font-weight:700;color:#777;padding:5px 9px;border-radius:9px;cursor:pointer}
+.pdl button.on{background:#fff;color:#1c2033;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.pdl-dl{font-size:12px;font-weight:800;color:#fff;background:var(--accent);padding:6px 10px;border-radius:9px;text-decoration:none;white-space:nowrap}
+.plan.pop .pdl{background:rgba(255,255,255,.12)}
+.plan.pop .pdl button{color:#cfd3e0}
+.plan.pop .pdl button.on{background:#fff;color:#1c2033}
 @media(max-width:600px){.dlbtns{width:100%}.dlbtn{flex:1;text-align:center}}
 .price .was{font-size:22px;font-weight:700;color:#a0a6b4;margin-right:10px;vertical-align:middle;letter-spacing:0}
 .plan.pop .price .was{color:#7d86a3}
@@ -352,13 +360,13 @@ footer .contact{margin-top:10px;display:flex;gap:8px 16px;justify-content:center
 <h2>Choose your plan</h2>
 <div class="offer" id="offer">🎉 <b>Launch offer</b></div>
 <div class="plans">
-<div class="plan"><div class="name">Starter <span class="badge save">40% OFF</span></div><div class="price"><s class="was">₹99</s>₹59</div><div class="sub">Try it first</div>
+<div class="plan"><div class="pdl" role="group" aria-label="Course details PDF"><button type="button" class="on" data-l="ml" aria-pressed="true">മല</button><button type="button" data-l="en" aria-pressed="false">EN</button><a class="pdl-dl" href="docs/course-details-malayalam.pdf" download title="Download course details PDF">⬇ PDF</a></div><div class="name">Starter <span class="badge save">40% OFF</span></div><div class="price"><s class="was">₹99</s>₹59</div><div class="sub">Try it first</div>
 <ul><li>Module 1 — Getting Started</li><li>Module 2 — Claude Setup</li><li>Prompt cheat sheet</li><li class="no">Full editing method</li><li class="no">Skill file</li><li class="no">WhatsApp support</li></ul>
 <a class="btn soft buy" href="#" data-plan="Starter" data-amount="59">Buy for ₹59</a></div>
-<div class="plan pop"><div class="name">Pro <span class="badge">MOST POPULAR</span> <span class="badge save">47% OFF</span></div><div class="price"><s class="was">₹299</s>₹159</div><div class="sub">The full video editing course</div>
+<div class="plan pop"><div class="pdl" role="group" aria-label="Course details PDF"><button type="button" class="on" data-l="ml" aria-pressed="true">മല</button><button type="button" data-l="en" aria-pressed="false">EN</button><a class="pdl-dl" href="docs/course-details-malayalam.pdf" download title="Download course details PDF">⬇ PDF</a></div><div class="name">Pro <span class="badge">MOST POPULAR</span> <span class="badge save">47% OFF</span></div><div class="price"><s class="was">₹299</s>₹159</div><div class="sub">The full video editing course</div>
 <ul><li>All 12 lessons (Modules 1–5)</li><li>claude-reel-editor skill file</li><li>Full Course Guide PDF</li><li>Prompt cheat sheet</li><li>WhatsApp support group</li><li class="no">Faceless bonus</li></ul>
 <a class="btn main buy" href="#" data-plan="Pro" data-amount="159">Buy for ₹159</a></div>
-<div class="plan"><div class="name">Complete <span class="badge save">40% OFF</span></div><div class="price"><s class="was">₹499</s>₹299</div><div class="sub">Everything + bonus + support</div>
+<div class="plan"><div class="pdl" role="group" aria-label="Course details PDF"><button type="button" class="on" data-l="ml" aria-pressed="true">മല</button><button type="button" data-l="en" aria-pressed="false">EN</button><a class="pdl-dl" href="docs/course-details-malayalam.pdf" download title="Download course details PDF">⬇ PDF</a></div><div class="name">Complete <span class="badge save">40% OFF</span></div><div class="price"><s class="was">₹499</s>₹299</div><div class="sub">Everything + bonus + support</div>
 <ul><li>Everything in Pro</li><li>BONUS: Faceless Animation Video + AI voice</li><li>Faceless Bonus Guide PDF</li><li>WhatsApp support group</li></ul>
 <a class="btn soft buy" href="#" data-plan="Complete" data-amount="299">Buy for ₹299</a></div>
 </div>
@@ -595,5 +603,11 @@ f.addEventListener('submit',async e=>{e.preventDefault();const send=document.get
  try{await fetch(SHEET_URL,{method:'POST',mode:'no-cors',body:d});ok.hidden=false;f.reset();send.textContent='Sent';setTimeout(()=>{ok.hidden=true;send.disabled=false;send.textContent='Send';},4000);}
  catch(err){send.disabled=false;send.textContent='Send';alert('Could not send. Please try again.');}
 });})();
+</script>
+<script>
+/* plan card PDF language toggle */
+(function(){var PDF={ml:"docs/course-details-malayalam.pdf",en:"docs/course-details-english.pdf"};
+function setL(l){document.querySelectorAll('.pdl').forEach(function(g){g.querySelectorAll('button').forEach(function(b){var on=b.dataset.l===l;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});var a=g.querySelector('.pdl-dl');a.href=PDF[l];a.title=(l==='ml'?'Download Malayalam':'Download English')+' course details PDF'})}
+document.querySelectorAll('.pdl button').forEach(function(b){b.addEventListener('click',function(){setL(b.dataset.l)})})})();
 </script>
 </body></html>
