@@ -149,6 +149,16 @@ footer{padding:0 0 50px;text-align:center;color:var(--muted);font-size:13px}
 .plan.pop .pdl{background:rgba(255,255,255,.12)}
 .plan.pop .pdl button{color:#cfd3e0}
 .plan.pop .pdl button.on{background:#fff;color:#1c2033}
+.pdftoast{position:fixed;left:18px;bottom:18px;z-index:60;display:flex;gap:12px;align-items:flex-start;max-width:330px;background:#fff;border:1px solid #eadfd6;border-radius:18px;padding:14px 38px 14px 14px;box-shadow:0 14px 40px rgba(20,22,40,.18);transform:translateY(140%);opacity:0;transition:transform .45s cubic-bezier(.2,.9,.3,1.2),opacity .3s}
+.pdftoast.show{transform:none;opacity:1}
+.pdftoast[hidden]{display:none}
+.pdftoast .pt-ic{font-size:26px;line-height:1}
+.pdftoast .pt-body b{display:block;font-size:15px}
+.pdftoast .pt-body span{display:block;font-size:13px;color:#666;margin:2px 0 9px}
+.pdftoast .pdl{position:static;display:inline-flex}
+.pdl-view{font-size:12px;font-weight:800;color:#fff;background:#1c2033;padding:6px 10px;border-radius:9px;text-decoration:none;white-space:nowrap}
+.pt-x{position:absolute;top:8px;right:8px;border:0;background:none;font-size:14px;color:#999;cursor:pointer;padding:4px 6px}
+@media(max-width:600px){.pdftoast{left:10px;right:84px;bottom:12px;max-width:none}}
 .price .was{font-size:22px;font-weight:700;color:#a0a6b4;margin-right:10px;vertical-align:middle;letter-spacing:0}
 .plan.pop .price .was{color:#7d86a3}
 .offer .cd{display:inline-flex;gap:6px;margin-left:8px;vertical-align:middle}.offer .cd span{background:#c0321a;color:#fff;border-radius:7px;padding:3px 7px;font-weight:800;font-variant-numeric:tabular-nums;min-width:34px;text-align:center}.offer .cd span small{font-weight:600;opacity:.8;font-size:11px;margin-left:1px}.offer .ends{display:block;font-size:12px;opacity:.8;margin-top:4px}
@@ -597,10 +607,19 @@ f.addEventListener('submit',async e=>{e.preventDefault();const send=document.get
  catch(err){send.disabled=false;send.textContent='Send';alert('Could not send. Please try again.');}
 });})();
 </script>
+<div class="pdftoast" id="pdfToast" role="dialog" aria-label="Course details PDF" hidden><button type="button" class="pt-x" id="pdfToastX" aria-label="Close">✕</button><div class="pt-ic">📄</div><div class="pt-body"><b>Course details PDF</b><span>Choose Malayalam or English, then download or view.</span><div class="pdl"><button type="button" class="on" data-l="ml" aria-pressed="true">മല</button><button type="button" data-l="en" aria-pressed="false">EN</button><a class="pdl-dl" href="docs/course-details-malayalam.pdf" download>⬇ PDF</a><a class="pdl-view" href="docs/course-details-malayalam.pdf" target="_blank" rel="noopener">👁 Show</a></div></div></div>
 <script>
 /* plan card PDF language toggle */
 (function(){var PDF={ml:"docs/course-details-malayalam.pdf",en:"docs/course-details-english.pdf"};
-function setL(l){document.querySelectorAll('.pdl').forEach(function(g){g.querySelectorAll('button').forEach(function(b){var on=b.dataset.l===l;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});var a=g.querySelector('.pdl-dl');a.href=PDF[l];a.title=(l==='ml'?'Download Malayalam':'Download English')+' course details PDF'})}
+function setL(l){document.querySelectorAll('.pdl').forEach(function(g){g.querySelectorAll('button').forEach(function(b){var on=b.dataset.l===l;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});var a=g.querySelector('.pdl-dl');a.href=PDF[l];a.title=(l==='ml'?'Download Malayalam':'Download English')+' course details PDF';var v=g.querySelector('.pdl-view');if(v)v.href=PDF[l]})}
 document.querySelectorAll('.pdl button').forEach(function(b){b.addEventListener('click',function(){setL(b.dataset.l)})})})();
+/* scroll notification for PDF */
+(function(){var t=document.getElementById('pdfToast');if(!t)return;var done=false;try{done=sessionStorage.getItem('pdfToastDone')==='1'}catch(e){}
+if(done)return;
+function show(){if(window.scrollY>window.innerHeight*1.2){window.removeEventListener('scroll',show);t.hidden=false;requestAnimationFrame(function(){requestAnimationFrame(function(){t.classList.add('show')})})}}
+function close(){t.classList.remove('show');setTimeout(function(){t.hidden=true},400);try{sessionStorage.setItem('pdfToastDone','1')}catch(e){}}
+window.addEventListener('scroll',show,{passive:true});
+document.getElementById('pdfToastX').addEventListener('click',close);
+t.querySelector('.pdl-dl').addEventListener('click',function(){setTimeout(close,600)});})();
 </script>
 </body></html>
